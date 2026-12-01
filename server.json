@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.portroom/portroom",
+  "title": "Portroom",
+  "description": "Your Mac's local dev servers: list, start, stop, read logs and current errors. Built into Portroom.",
+  "version": "1.0.0",
+  "websiteUrl": "https://portroom.dev/agents#setup",
+  "icons": [{ "src": "https://portroom.dev/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }]
+}

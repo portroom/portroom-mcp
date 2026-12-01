@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "portroom": {
+      "type": "stdio",
+      "command": "/Applications/Portroom.app/Contents/Resources/portroom",
+      "args": ["mcp"]
+    }
+  }
+}
