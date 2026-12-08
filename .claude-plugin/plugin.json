@@ -1,7 +1,7 @@
 {
   "name": "portroom",
   "displayName": "Portroom",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run and debug your local dev servers through Portroom, the Mac app: list projects, start and stop them, open them at name.localhost, and read their current errors instead of starting a second copy on another port.",
   "author": {
     "name": "Portroom",

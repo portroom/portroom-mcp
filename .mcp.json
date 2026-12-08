@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "portroom": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/bin/portroom-mcp",
-      "args": []
+      "command": "sh",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/portroom-mcp"]
     }
   }
 }

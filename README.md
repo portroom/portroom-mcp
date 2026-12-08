@@ -39,6 +39,21 @@ The plugin finds Portroom in `/Applications`, `~/Applications` or wherever Spotl
 with `claude mcp add` before, remove that entry (`claude mcp remove portroom --scope user`) so Claude doesn't see
 the tools twice.
 
+It works where Claude can run a program on your Mac: Claude Code, and Cowork when the session runs on your computer.
+Claude chat on the web or phone loads only the skill, without the tools.
+
+### What the plugin runs, sends and fetches
+
+- **Runs:** `sh scripts/portroom-mcp`, a short shell script in this repository. It looks for Portroom.app in
+  `/Applications`, then `~/Applications`, then asks Spotlight (`mdfind`) for the app's bundle id
+  `com.anconic.Portroom`, and starts the MCP server inside the app: `Portroom.app/Contents/Resources/portroom mcp`.
+  If Portroom isn't installed, it prints where to get it and exits.
+- **Sends and fetches:** nothing. The plugin has no network code. The MCP server talks to your agent over stdio and to
+  the Portroom app on the same Mac. What the server reads and does is listed under [Tools](#tools); the app itself
+  goes online only for its daily update check and, with a Pro key, a weekly key check (see
+  [portroom.dev/privacy](https://portroom.dev/privacy)).
+- **Skill:** `skills/portroom/SKILL.md`, plain instructions for Claude on when and how to use those tools.
+
 ## Connect your agent
 
 Every agent runs the same program; only the way to add it differs. Portroom's **Settings ▸ MCP** has these commands
