@@ -1,0 +1,19 @@
+#!/bin/sh
+# Starts the MCP server that ships inside Portroom.app, wherever the app is installed.
+
+run() {
+  if [ -x "$1/Contents/Resources/portroom" ]; then
+    exec "$1/Contents/Resources/portroom" mcp
+  fi
+}
+
+run "/Applications/Portroom.app"
+run "$HOME/Applications/Portroom.app"
+
+# Installed somewhere else: ask Spotlight, skipping builds inside project folders.
+found=$(mdfind "kMDItemCFBundleIdentifier == 'com.anconic.Portroom'" 2>/dev/null \
+  | grep -v -e '/DerivedData/' -e '/build/' -e '/.Trash/' | head -n 1)
+[ -n "$found" ] && run "$found"
+
+echo "Portroom isn't installed. Get it at https://portroom.dev or run: brew install --cask portroom/tap/portroom" >&2
+exit 1

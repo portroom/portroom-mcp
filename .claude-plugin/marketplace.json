@@ -1,0 +1,15 @@
+{
+  "name": "portroom",
+  "owner": {
+    "name": "Portroom",
+    "email": "support@portroom.dev"
+  },
+  "description": "Portroom's plugin for Claude Code: run and debug your local dev servers through the Portroom Mac app.",
+  "plugins": [
+    {
+      "name": "portroom",
+      "source": "./",
+      "description": "Run and debug your local dev servers through Portroom, the Mac app."
+    }
+  ]
+}

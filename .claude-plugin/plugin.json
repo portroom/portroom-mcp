@@ -1,0 +1,15 @@
+{
+  "name": "portroom",
+  "displayName": "Portroom",
+  "version": "1.0.0",
+  "description": "Run and debug your local dev servers through Portroom, the Mac app: list projects, start and stop them, open them at name.localhost, and read their current errors instead of starting a second copy on another port.",
+  "author": {
+    "name": "Portroom",
+    "email": "support@portroom.dev",
+    "url": "https://portroom.dev"
+  },
+  "homepage": "https://portroom.dev/agents",
+  "repository": "https://github.com/portroom/portroom-mcp",
+  "license": "MIT",
+  "keywords": ["dev-server", "localhost", "ports", "logs", "macos", "mcp"]
+}

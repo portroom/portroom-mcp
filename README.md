@@ -15,12 +15,36 @@ public.
 - **Plan:** the MCP server is part of Portroom Pro. Every install starts with 14 days of Pro, so you can try it first.
 - **Registry:** [`dev.portroom/portroom`](https://registry.modelcontextprotocol.io/v0/servers?search=dev.portroom) in the official MCP Registry.
 
+## Claude Code plugin
+
+This repository is also a Claude Code plugin. It connects the MCP server and adds a skill that tells Claude to run
+your dev servers through Portroom instead of starting them in its shell, to give you the `name.localhost` address,
+and to read `project_errors` first when something breaks.
+
+In Claude Code:
+
+```
+/plugin marketplace add portroom/portroom-mcp
+/plugin install portroom@portroom
+```
+
+Or in Terminal:
+
+```bash
+claude plugin marketplace add portroom/portroom-mcp
+claude plugin install portroom@portroom
+```
+
+The plugin finds Portroom in `/Applications`, `~/Applications` or wherever Spotlight sees it. If you added the server
+with `claude mcp add` before, remove that entry (`claude mcp remove portroom --scope user`) so Claude doesn't see
+the tools twice.
+
 ## Connect your agent
 
 Every agent runs the same program; only the way to add it differs. Portroom's **Settings ▸ MCP** has these commands
 with a copy button.
 
-**Claude Code**
+**Claude Code** (without the plugin)
 
 ```bash
 claude mcp add portroom --scope user -- /Applications/Portroom.app/Contents/Resources/portroom mcp
